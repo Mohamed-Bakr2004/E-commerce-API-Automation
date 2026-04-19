@@ -1,0 +1,136 @@
+{
+  "info": {
+    "_postman_id": "f8024148-1827-4105-b154-b631f0946beb",
+    "name": "E-Commerce API Automation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52589963",
+    "_collection_link": "https://go.postman.co/collection/52589963-f8024148-1827-4105-b154-b631f0946beb?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "https://dummyjson.com/products/add",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "const randomName = \"Product_\" + Math.random().toString(36).substring(7);\r",
+              "const randomPrice = Math.floor(Math.random() * 1000) + 1;\r",
+              "\r",
+              "pm.environment.set(\"random_name\", randomName);\r",
+              "pm.environment.set(\"random_price\", randomPrice);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "const jsonData = pm.response.json();\r",
+              "\r",
+              "pm.test(\"تأكد إن الاسم العشوائي وصل صح\", function () {\r",
+              "    // بنقارن الاسم اللي في الرد بالاسم اللي احنا ألفناه في الـ Environment\r",
+              "    pm.expect(jsonData.title).to.eql(pm.environment.get(\"random_name\"));\r",
+              "});\r",
+              "\r",
+              "pm.test(\"تأكد إن السعر رقم صحيح\", function () {\r",
+              "    pm.expect(jsonData.price).to.be.a('number');\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"{{random_name}}\",\r\n  \"price\": {{random_price}},\r\n  \"description\": \"Professional testing with random data\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://dummyjson.com/products/add",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products",
+            "add"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "https://dummyjson.com/products/add",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "const jsonData = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});\r",
+              "pm.test(\"تأكد إن السعر رقم صحيح\", function () {\r",
+              "    pm.expect(jsonData).to.have.property('id');\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "image",
+              "type": "file",
+              "uuid": "4cd05758-36d2-491f-9829-121e0a22249e",
+              "src": "/D:/ProgramFilesFolder/Gemini_Generated_Image_x3q7vbx3q7vbx3q7.png"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://dummyjson.com/products/add",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products",
+            "add"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
